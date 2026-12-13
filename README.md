@@ -1,4 +1,4 @@
-#Movies + Cybersecurity — Piracy Streaming & Malvertising Traffic Lab
+# Movies + Cybersecurity — Piracy Streaming & Malvertising Traffic Lab
 
 > **Role Focus:** Non-Coding SOC / Network Traffic & Threat Intelligence Analysis  
 > **Safety Methodology:** Zero live malware execution; all web inspection performed via remote cloud browser sandbox (`urlscan.io`) and local baseline packet inspection (`Wireshark`).
@@ -35,16 +35,16 @@ Full concept notes are saved in [`notes/day1-day2-concepts.md`](notes/day1-day2-
 
 ### Evidence Screenshots (`urlscan.io`)
 **1. Wikipedia Clean Baseline Stats (`7` Requests, `100%` HTTPS, `80 kB` Transfer)**
-![Wikipedia Page Stats](01-wikipedia-page-stats.png)
+![Wikipedia Page Stats](screenshots/01-wikipedia-page-stats.png)
 
 **2. Wikipedia Benign Redirects (`HTTP 307` & `HTTP 301`)**
-![Wikipedia Redirects](02-wikipedia-redirects.jpeg)
+![Wikipedia Redirects](screenshots/02-wikipedia-redirects.jpeg)
 
 **3. Target Piracy Site Page Stats (`43` Requests, `7` Domains, `8` IPs)**
-![5movierulz Page Stats](03-5movierulz-page-stats.jpeg)
+![5movierulz Page Stats](screenshots/03-5movierulz-page-stats.jpeg)
 
 **4. Target Outgoing Ad-Exchange Link (`yamaexchange.com/ad/visit.php?al=1`)**
-![5movierulz Outgoing Links](05-5movierulz-links.jpeg)
+![5movierulz Outgoing Links](screenshots/05-5movierulz-links.jpeg)
 
 ---
 
@@ -60,7 +60,7 @@ Out of the **7 domains** observed on `5movierulz[.]mortgage`:
   - `yamaexchange[.]com` (ad-exchange traffic)
   - `usrpubtrck[.]com` (recent publisher tracking domain)
 
-![5movierulz Contacted Domains](04-5movierulz-domains.jpeg)
+![5movierulz Contacted Domains](screenshots/04-5movierulz-domains.jpeg)
 
 ---
 
@@ -68,11 +68,11 @@ Out of the **7 domains** observed on `5movierulz[.]mortgage`:
 Captured local Wi-Fi baseline traffic (`2,669` total packets) and validated display filters:
 - **`dns` filter (`66` displayed packets):** Observed local host (`192.168.0.113`) querying DNS via gateway (`192.168.0.1`) across background services.
 
-![Wireshark DNS Baseline](06-wireshark-dns-baseline.png)
+![Wireshark DNS Baseline](screenshots/06-wireshark-dns-baseline.png)
 
 - **`tls.handshake.type == 1` filter (`31` displayed packets):** Confirmed **TLSv1.3 Client Hello** packets expose the **SNI** domain even over encrypted connections.
 
-![Wireshark TLS SNI Baseline](07-wireshark-tls-sni-baseline.png)
+![Wireshark TLS SNI Baseline](screenshots/07%20wireshark%20tls%20sni%20baseline.png)
 
 ---
 

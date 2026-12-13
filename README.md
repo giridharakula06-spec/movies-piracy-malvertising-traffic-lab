@@ -1,4 +1,4 @@
-# Project #1: Movies + Cybersecurity — Piracy Streaming & Malvertising Traffic Lab
+#Movies + Cybersecurity — Piracy Streaming & Malvertising Traffic Lab
 
 > **Role Focus:** Non-Coding SOC / Network Traffic & Threat Intelligence Analysis  
 > **Safety Methodology:** Zero live malware execution; all web inspection performed via remote cloud browser sandbox (`urlscan.io`) and local baseline packet inspection (`Wireshark`).
